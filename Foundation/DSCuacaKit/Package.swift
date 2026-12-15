@@ -17,6 +17,11 @@ let package = Package(
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "DSCuacaKit",
+            resources: [
+                .copy("Resources/AlloVariable.ttf"),
+                .copy("Resources/Allo-OFL.txt"),
+                .process("Resources/Assets.xcassets"),
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
