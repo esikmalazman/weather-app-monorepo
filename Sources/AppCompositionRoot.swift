@@ -1,16 +1,17 @@
+import Flow
 import Foundation
-import Playgrounds
 import SwiftUI
 import WeatherHome
 
-struct ContentView: View {
-    var body: some View {
-        WeatherHomeScreen(locationID: "Tn076", useCase: SampleWeatherForecastUseCase())
+/// The one place that knows the concrete types and wires them into the flows.
+struct AppCompositionRoot: AppDIContainer {
+    func makeWeatherHomeFlow(navigator: AppNavigating) -> AnyView {
+        AnyView(WeatherHomeFlow(useCase: StubWeatherForecastUseCase()))
     }
 }
 
-#warning("TODO: replace this with flow")
-private struct SampleWeatherForecastUseCase: GetWeatherForecastUseCase {
+// Replaced by a live use case in Step 5.
+private struct StubWeatherForecastUseCase: GetWeatherForecastUseCase {
     private struct UnknownLocationError: Error {}
 
     func getWeatherForecast(locationID: String) async throws -> WeatherForecast {
@@ -27,12 +28,4 @@ private struct SampleWeatherForecastUseCase: GetWeatherForecastUseCase {
         }
         return WeatherForecast(locationName: "Petaling Jaya", days: days)
     }
-}
-
-#Preview {
-    ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }

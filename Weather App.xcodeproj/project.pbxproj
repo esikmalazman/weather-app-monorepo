@@ -12,8 +12,8 @@
 		5575E59730CFEAE7002A7864 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 5575E59630CFEAE7002A7864 /* Networking */; };
 		5575E59930CFEAEC002A7864 /* WeatherHome in Frameworks */ = {isa = PBXBuildFile; productRef = 5575E59830CFEAEC002A7864 /* WeatherHome */; };
 		5575E59E30CFEBF0002A7864 /* MyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575E59C30CFEBF0002A7864 /* MyApp.swift */; };
+		5575E5B130CFF000002A7864 /* AppCompositionRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575E5B230CFF000002A7864 /* AppCompositionRoot.swift */; };
 		5575E5A030CFEC59002A7864 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5575E59F30CFEC59002A7864 /* Assets.xcassets */; };
-		5575E5A430CFECFC002A7864 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575E5A330CFECFC002A7864 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,8 +23,8 @@
 		5575E59430CFEA9C002A7864 /* Networking */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Networking; sourceTree = "<group>"; };
 		5575E59530CFEADF002A7864 /* WeatherHome */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = WeatherHome; sourceTree = "<group>"; };
 		5575E59C30CFEBF0002A7864 /* MyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyApp.swift; sourceTree = "<group>"; };
+		5575E5B230CFF000002A7864 /* AppCompositionRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCompositionRoot.swift; sourceTree = "<group>"; };
 		5575E59F30CFEC59002A7864 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		5575E5A330CFECFC002A7864 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,8 +96,8 @@
 			isa = PBXGroup;
 			children = (
 				5575E59F30CFEC59002A7864 /* Assets.xcassets */,
-				5575E5A330CFECFC002A7864 /* ContentView.swift */,
 				5575E59C30CFEBF0002A7864 /* MyApp.swift */,
+				5575E5B230CFF000002A7864 /* AppCompositionRoot.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -175,7 +175,7 @@
 			isa = PBXSourcesBuildPhase;
 			files = (
 				5575E59E30CFEBF0002A7864 /* MyApp.swift in Sources */,
-				5575E5A430CFECFC002A7864 /* ContentView.swift in Sources */,
+				5575E5B130CFF000002A7864 /* AppCompositionRoot.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */

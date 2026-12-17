@@ -1,19 +1,12 @@
-import SwiftUI
-import DSCuacaKit
-import Networking
 import Flow
-
+import SwiftUI
 
 @main struct MyApp: App {
+    @State private var flow = AppFlow(container: AppCompositionRoot())
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            flow.root
         }
     }
 }
-
-#warning("""
-TODO:
-1. At root, we only inject dependencies ie ds, flow, networking
-2. The specific features only visible in specific packages and triggered by flow
-""")
