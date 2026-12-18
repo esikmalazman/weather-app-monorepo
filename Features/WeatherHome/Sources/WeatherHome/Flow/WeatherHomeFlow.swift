@@ -1,18 +1,25 @@
+import Networking
 import SwiftUI
 
 /// The entry point of the weather home feature.
 ///
 /// How it works:
-/// 1. The app builds it with a use case (the source of the forecast data).
-/// 2. It chooses the location and shows `WeatherHomeScreen` with that use case.
+/// 1. The app creates it with an API client.
+/// 2. `body` builds the root screen with `makeWeatherHomeScreen`.
+/// A new screen adds another `make...` method here.
 public struct WeatherHomeFlow: View {
-    private let useCase: any WeatherForecastUseCase
+    private let apiClient: APIClient
 
-    public init(useCase: any WeatherForecastUseCase) {
-        self.useCase = useCase
+    public init(apiClient: APIClient) {
+        self.apiClient = apiClient
     }
 
     public var body: some View {
-        WeatherHomeScreen(locationName: "Petaling Jaya", useCase: useCase)
+        makeWeatherHomeScreen()
+    }
+
+    private func makeWeatherHomeScreen() -> WeatherHomeScreen {
+        let useCase = WeatherForecastImplementor(client: apiClient)
+        return WeatherHomeScreen(locationName: "Petaling Jaya", useCase: useCase)
     }
 }
