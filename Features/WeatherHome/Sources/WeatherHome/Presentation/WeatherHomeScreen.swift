@@ -6,8 +6,11 @@ public struct WeatherHomeScreen: View {
     @State private var viewModel: WeatherHomeViewModel
     @State private var retryCount = 0
 
-    public init(locationID: String, useCase: any GetWeatherForecastUseCase) {
-        _viewModel = State(initialValue: WeatherHomeViewModel(locationID: locationID, useCase: useCase))
+    public init(
+        locationName: String,
+        useCase: any WeatherForecastUseCase
+    ) {
+        _viewModel = State(initialValue: WeatherHomeViewModel(locationName: locationName, useCase: useCase))
     }
 
     public var body: some View {
@@ -61,7 +64,3 @@ public struct WeatherHomeScreen: View {
         }
     }
 }
-
-//#Preview {
-//    WeatherHomeView(locationID: "", useCase: <#T##any GetWeatherForecastUseCase#>)
-//}

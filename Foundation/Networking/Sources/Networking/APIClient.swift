@@ -35,8 +35,11 @@ public struct APIClient: Sendable {
         return components.url
     }
 
-    /// Sends a GET request and returns the decoded response. Non-2xx responses throw `APIError.httpStatus`.
-    public func send<E: Endpoint>(_ endpoint: E) async throws -> E.Response {
+    /// Sends a GET request and returns the response decoded as `Response`. Non-2xx responses throw `APIError.httpStatus`.
+    public func send<Response: Decodable & Sendable>(
+        _ endpoint: some Endpoint,
+        as: Response.Type
+    ) async throws -> Response {
         guard let url = url(for: endpoint) else { throw APIError.invalidURL }
 
         let (data, response) = try await transport.data(for: URLRequest(url: url))
@@ -45,7 +48,7 @@ public struct APIClient: Sendable {
         guard (200..<300).contains(http.statusCode) else { throw APIError.httpStatus(http.statusCode) }
 
         do {
-            return try decoder.decode(E.Response.self, from: data)
+            return try decoder.decode(Response.self, from: data)
         } catch {
             throw APIError.decoding(error)
         }
