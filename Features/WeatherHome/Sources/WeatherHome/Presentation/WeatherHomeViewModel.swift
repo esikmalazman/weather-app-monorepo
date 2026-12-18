@@ -12,11 +12,14 @@ final class WeatherHomeViewModel {
 
     private(set) var state: State = .loading
 
-    private let locationID: String
-    private let useCase: any GetWeatherForecastUseCase
+    private let locationName: String
+    private let useCase: any WeatherForecastUseCase
 
-    init(locationID: String, useCase: any GetWeatherForecastUseCase) {
-        self.locationID = locationID
+    init(
+        locationName: String,
+        useCase: any WeatherForecastUseCase
+    ) {
+        self.locationName = locationName
         self.useCase = useCase
     }
 
@@ -24,7 +27,7 @@ final class WeatherHomeViewModel {
         state = .loading
 
         do {
-            let forecast = try await useCase.getWeatherForecast(locationID: locationID)
+            let forecast = try await useCase.getWeatherForecast(locationName: locationName)
             guard !Task.isCancelled else { return }
             if let content = WeatherHomeDisplayMapper.makeDisplayContent(from: forecast) {
                 state = .loaded(content)
