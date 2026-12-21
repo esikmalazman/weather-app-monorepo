@@ -16,6 +16,7 @@ let package = Package(
     dependencies: [
         .package(path: "../../Foundation/DSCuacaKit"),
         .package(path: "../../Foundation/Networking"),
+        .package(path: "../../Foundation/Location"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -25,6 +26,7 @@ let package = Package(
             dependencies: [
                 .product(name: "DSCuacaKit", package: "DSCuacaKit"),
                 .product(name: "Networking", package: "Networking"),
+                .product(name: "Location", package: "Location"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),

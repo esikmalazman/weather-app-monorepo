@@ -1,19 +1,31 @@
 import DSCuacaKit
+import Location
 import SwiftUI
 
 /// The forecast screen for an already selected location.
 public struct WeatherHomeScreen: View {
     @State private var viewModel: WeatherHomeViewModel
-    @State private var retryCount = 0
 
     public init(
-        locationName: String,
+        locationProvider: any DeviceLocationProviding,
         useCase: any WeatherForecastUseCase
     ) {
-        _viewModel = State(initialValue: WeatherHomeViewModel(locationName: locationName, useCase: useCase))
+        _viewModel = State(
+            initialValue: WeatherHomeViewModel(
+                locationProvider: locationProvider,
+                useCase: useCase
+            )
+        )
     }
 
     public var body: some View {
+        content
+            .task {
+                await viewModel.loadForecast()
+            }
+    }
+
+    private var content: some View {
         Group {
             switch viewModel.state {
             case .loading:
@@ -21,18 +33,33 @@ public struct WeatherHomeScreen: View {
             case .loaded(let content):
                 forecastView(content)
             case .empty:
-                ContentUnavailableView("No forecast available", systemImage: "cloud")
+                pullToRefresh {
+                    ContentUnavailableView("No forecast available", systemImage: "cloud")
+                }
             case .failed:
-                ContentUnavailableView {
-                    Label("Couldn’t load the forecast", systemImage: "exclamationmark.triangle")
-                } actions: {
-                    Button("Try again") { retryCount += 1 }
+                pullToRefresh {
+                    ContentUnavailableView {
+                        Label("Couldn’t load the forecast", systemImage: "exclamationmark.triangle")
+                    } actions: {
+                        Button("Try again") { Task { await viewModel.loadForecast() } }
+                    }
+                }
+            case .locationDenied:
+                pullToRefresh {
+                    LocationDeniedView { Task { await viewModel.loadForecast() } }
                 }
             }
         }
-        .task(id: retryCount) {
-            await viewModel.loadForecast()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Wraps a non-scrolling state in a full-height scroll view so it can be pulled to refresh too.
+    private func pullToRefresh<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        ScrollView {
+            content()
+                .containerRelativeFrame(.vertical)
         }
+        .refreshable { await viewModel.loadForecast(showsLoading: false) }
     }
 
     private func forecastView(_ content: WeatherHomeDisplayContent) -> some View {
@@ -62,5 +89,6 @@ public struct WeatherHomeScreen: View {
             .padding(.horizontal, Spacing.space24)
             .padding(.vertical, Spacing.space16)
         }
+        .refreshable { await viewModel.loadForecast(showsLoading: false) }
     }
 }

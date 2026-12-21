@@ -1,3 +1,4 @@
+import Location
 import Observation
 
 @MainActor
@@ -8,23 +9,39 @@ final class WeatherHomeViewModel {
         case loaded(WeatherHomeDisplayContent)
         case empty
         case failed
+        case locationDenied
     }
 
     private(set) var state: State = .loading
-
-    private let locationName: String
+    private let locationProvider: any DeviceLocationProviding
     private let useCase: any WeatherForecastUseCase
 
     init(
-        locationName: String,
+        locationProvider: any DeviceLocationProviding,
         useCase: any WeatherForecastUseCase
     ) {
-        self.locationName = locationName
+        self.locationProvider = locationProvider
         self.useCase = useCase
     }
 
-    func loadForecast() async {
-        state = .loading
+    /// A pull to refresh passes `showsLoading: false`, so the current content stays visible meanwhile.
+    func loadForecast(showsLoading: Bool = true) async {
+        if showsLoading { state = .loading }
+
+        let location = await locationProvider.currentLocation()
+        guard !Task.isCancelled else { return }
+
+        let locationName: String
+        switch location {
+        case .place(let name):
+            locationName = name
+        case .denied:
+            state = .locationDenied
+            return
+        case .unavailable:
+            state = .failed
+            return
+        }
 
         do {
             let forecast = try await useCase.getWeatherForecast(locationName: locationName)
