@@ -33,33 +33,37 @@ public struct WeatherHomeScreen: View {
             case .loaded(let content):
                 forecastView(content)
             case .empty:
-                pullToRefresh {
-                    ContentUnavailableView("No forecast available", systemImage: "cloud")
-                }
+                EmptyStateView(
+                    systemImage: "cloud",
+                    title: "No forecast available",
+                    onRefresh: refresh
+                )
             case .failed:
-                pullToRefresh {
-                    ContentUnavailableView {
-                        Label("Couldn’t load the forecast", systemImage: "exclamationmark.triangle")
-                    } actions: {
-                        Button("Try again") { Task { await viewModel.loadForecast() } }
-                    }
+                EmptyStateView(
+                    systemImage: "exclamationmark.triangle",
+                    title: "Couldn’t load the forecast",
+                    onRefresh: refresh
+                ) {
+                    Button("Try again") { Task { await viewModel.loadForecast() } }
                 }
             case .locationDenied:
-                pullToRefresh {
-                    LocationDeniedView { Task { await viewModel.loadForecast() } }
+                EmptyStateView(
+                    systemImage: "location.slash",
+                    title: "Location is off",
+                    message: "Turn it on in Settings to see your local forecast.",
+                    onRefresh: refresh
+                ) {
+                    OpenSettingsButton()
+                    Button("Try again") { Task { await viewModel.loadForecast() } }
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// Wraps a non-scrolling state in a full-height scroll view so it can be pulled to refresh too.
-    private func pullToRefresh<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        ScrollView {
-            content()
-                .containerRelativeFrame(.vertical)
-        }
-        .refreshable { await viewModel.loadForecast(showsLoading: false) }
+    /// Keeps the current content visible while reloading.
+    private func refresh() async {
+        await viewModel.loadForecast(showsLoading: false)
     }
 
     private func forecastView(_ content: WeatherHomeDisplayContent) -> some View {
@@ -89,6 +93,6 @@ public struct WeatherHomeScreen: View {
             .padding(.horizontal, Spacing.space24)
             .padding(.vertical, Spacing.space16)
         }
-        .refreshable { await viewModel.loadForecast(showsLoading: false) }
+        .refreshable { await refresh() }
     }
 }
